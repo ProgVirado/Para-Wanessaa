@@ -423,7 +423,8 @@
   (function(){
     /* =====================================================================
        CONTEÚDO DO SITE: é aqui que você edita fotos, vídeos, links e textos.
-       Foto/carta: {src:'img/arquivo.jpeg', legenda:'Texto'}
+       Carta (com nome visível): {src:'img/arquivo.jpeg', legenda:'Nome de quem escreveu'}
+       Foto (sem texto visível): {src:'img/arquivo.jpeg', alt:'Descrição só para leitores de tela'}
        Vídeo: {src:'vid/arquivo.mp4', titulo:'Título', texto:'Descrição'}
        ===================================================================== */
     var CONFIG = {
@@ -454,17 +455,17 @@
         historia: 'As lembranças do seu aniversário de 2025: a sua reação à surpresa e os retratos de palco que os fãs guardaram com carinho.',
         cartas: [],
         fotos: [
-          {src:'img/foto1.jpeg',     legenda:'Wanessa em ensaio com figurino bronze'},
-          {src:'img/foto2.jpeg',     legenda:'Wanessa sorrindo em retrato de figurino dourado'},
-          {src:'img/foto3.jpeg',     legenda:'Retrato de Wanessa com cabelos longos e roupa dourada'},
-          {src:'img/foto4.jpeg',     legenda:'Wanessa cantando no palco com figurino branco'},
-          {src:'img/foto5.jpeg',     legenda:'Wanessa se apresentando em um palco iluminado'},
-          {src:'img/foto6.jpeg',     legenda:'Wanessa em ensaio usando figurino dourado com brilho'},
-          {src:'img/foto8.jpeg',     legenda:'Wanessa cantando diante de um cenário azul no show'},
-          {src:'img/foto9.jpeg',     legenda:'Wanessa cantando em palco com iluminação roxa'},
-          {src:'img/foto10.jpeg',    legenda:'Wanessa cantando em apresentação com figurino branco'},
-          {src:'img/foto topo.jpeg', legenda:'Wanessa se apresentando com microfone'},
-          {src:'img/foto7.jpeg',     legenda:'Retrato de Wanessa com figurino dourado e cabelos longos'}
+          {src:'img/foto1.jpeg',     alt:'Wanessa em ensaio com figurino bronze'},
+          {src:'img/foto2.jpeg',     alt:'Wanessa sorrindo em retrato de figurino dourado'},
+          {src:'img/foto3.jpeg',     alt:'Retrato de Wanessa com cabelos longos e roupa dourada'},
+          {src:'img/foto4.jpeg',     alt:'Wanessa cantando no palco com figurino branco'},
+          {src:'img/foto5.jpeg',     alt:'Wanessa se apresentando em um palco iluminado'},
+          {src:'img/foto6.jpeg',     alt:'Wanessa em ensaio usando figurino dourado com brilho'},
+          {src:'img/foto8.jpeg',     alt:'Wanessa cantando diante de um cenário azul no show'},
+          {src:'img/foto9.jpeg',     alt:'Wanessa cantando em palco com iluminação roxa'},
+          {src:'img/foto10.jpeg',    alt:'Wanessa cantando em apresentação com figurino branco'},
+          {src:'img/foto topo.jpeg', alt:'Wanessa se apresentando com microfone'},
+          {src:'img/foto7.jpeg',     alt:'Retrato de Wanessa com figurino dourado e cabelos longos'}
         ],
         videos: [
           {src:'vid/completo.mp4', titulo:'Agradecimento aos fãs',    texto:'Vídeo de agradecimento da Wanessa aos fãs'},
@@ -518,7 +519,7 @@
     function mostrarLB(){
       var it=LB.list[LB.i]; if(!it) return;
       setZoom(false);
-      lbImg.src=it.src; lbImg.alt=it.legenda||'';
+      lbImg.src=it.src; lbImg.alt=it.legenda||it.alt||'';
       lbCap.textContent=it.legenda||'';
       lbCount.textContent=(LB.i+1)+' / '+LB.list.length;
       var uma=LB.list.length<2;
@@ -557,10 +558,11 @@
       var it=items[i];
       var b=el('button','card'); b.type='button';
       b.setAttribute('data-src',it.src);
-      b.setAttribute('aria-label','Ampliar: '+(it.legenda||'imagem'));
-      var img=new Image(); img.src=it.src; img.alt=it.legenda||''; img.loading='lazy'; img.decoding='async';
+      b.setAttribute('aria-label','Ampliar: '+(it.legenda||it.alt||'imagem'));
+      var img=new Image(); img.src=it.src; img.alt=it.legenda||it.alt||''; img.loading='lazy'; img.decoding='async';
       img.onerror=function(){b.classList.add('broken')};
       b.appendChild(img);
+      /* O texto visível só aparece nas cartas (campo "legenda"). As fotos não mostram frase. */
       if(it.legenda) b.appendChild(el('span','card-cap',it.legenda));
       b.addEventListener('click',function(){abrirLB(items,i)});
       return b;
