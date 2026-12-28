@@ -100,7 +100,7 @@
     #lembrancas{background:linear-gradient(180deg,#f2e2d1 0%,#f1dfce 100%);padding-bottom:34px}
     .surprise-row{margin-top:6px}
     .year-bar{position:sticky;top:64px;z-index:15;background:rgba(48,12,28,.97);border-top:1px solid rgba(233,189,105,.38);border-bottom:2px solid var(--gold);box-shadow:0 8px 20px rgba(31,7,17,.18)}
-    .year-tabs{max-width:760px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .year-tabs{max-width:900px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1fr 1fr 1.7fr;gap:8px}
     .year-tab{appearance:none;cursor:pointer;border:1px solid rgba(233,189,105,.45);background:transparent;color:var(--cream);padding:10px 8px;font:700 .85rem var(--sans);letter-spacing:.05em;border-radius:3px}
     .year-tab[aria-selected="true"]{background:var(--gold);color:#32101b;border-color:var(--gold)}
     .memories{background:#f1dfce;padding-top:40px}
@@ -127,7 +127,7 @@
     .photo-grid .card img{object-position:center}
     .photo-grid .card-cap{display:none}
 
-    /* vídeos em formato retrato */
+    /* vídeos */
     .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
     .memory-video{padding:12px;background:#fff8ee;border:1px solid #d7b38f;box-shadow:0 12px 30px rgba(48,12,28,.1)}
     .memory-video video{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;background:#210a14;object-fit:contain}
@@ -222,6 +222,8 @@
       .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#300c1c;padding:12px 20px 18px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #91613c}
       .nav-links.open{display:flex}
       .nav-links a{padding:5px 0}
+      .year-tabs{padding:8px 10px;gap:6px}
+      .year-tab{font-size:.74rem;padding:10px 4px;letter-spacing:0}
       .hero{min-height:0}
       .hero-inner{grid-template-columns:1fr;min-height:auto;padding:54px 22px 56px;gap:38px}
       .hero-copy{order:1}
@@ -340,8 +342,9 @@
 
     <div class="year-bar">
       <div class="year-tabs" role="tablist" aria-label="Escolher o ano">
-        <button class="year-tab" role="tab" type="button" data-ano="2026" aria-selected="true">2026</button>
+        <button class="year-tab" role="tab" type="button" data-ano="2024" aria-selected="false">2024</button>
         <button class="year-tab" role="tab" type="button" data-ano="2025" aria-selected="false">2025</button>
+        <button class="year-tab" role="tab" type="button" data-ano="2026" aria-selected="true">2026</button>
         <button class="year-tab" role="tab" type="button" data-ano="retro" aria-selected="false">Retrospectiva</button>
       </div>
     </div>
@@ -426,6 +429,8 @@
        Carta (com nome visível): {src:'img/arquivo.jpeg', legenda:'Nome de quem escreveu'}
        Foto (sem texto visível): {src:'img/arquivo.jpeg', alt:'Descrição só para leitores de tela'}
        Vídeo: {src:'vid/arquivo.mp4', titulo:'Título', texto:'Descrição'}
+       Para criar um novo ano, copie um bloco de ANOS, ajuste ANOS_ORDEM
+       e adicione um botão novo na barra de abas (class "year-tab").
        ===================================================================== */
     var CONFIG = {
       niverDia: 28,          // dia do aniversário
@@ -435,21 +440,20 @@
       recadosTexto: 'Enviar meu recado'
     };
 
+    /* Ordem cronológica dos anos (usada na retrospectiva e no "Me surpreenda") */
+    var ANOS_ORDEM = ['2024','2025','2026'];
+
     var ANOS = {
-      '2026': {
-        historia: 'Em 2026, os fãs se reuniram para escrever mensagens cheias de carinho para você. Cada carta foi enviada com muito amor.',
-        cartas: [
-          {src:'img/Viviane.jpeg',          legenda:'Vivi Lemos'},
-          {src:'img/Sonivaldo.jpeg',        legenda:'Sonivaldo Alexandre da Silva · São Paulo/SP'},
-          {src:'img/Marla Fernanda.jpeg',   legenda:'Marla Fernanda Chisini'},
-          {src:'img/Rafael.jpeg',           legenda:'Rafael Pires Tercini · @tbtwanessa'},
-          {src:'img/Peron Gonzales.jpeg',   legenda:'Peron Gonzales'},
-          {src:'img/Junior Souza.jpeg',     legenda:'Junior Souza'},
-          {src:'img/Rodrigo.jpeg',          legenda:'Rodrigo'},
-          {src:'img/ns.jpeg',               legenda:'Um fã que acompanha desde o começo'}
-        ],
+      '2024': {
+        historia: 'As lembranças do seu aniversário de 2024: a homenagem em vídeo que os fãs prepararam e o seu agradecimento.',
+        cartas: [],
         fotos: [],
-        videos: []
+        videos: [
+          {src:'vid/restro.mp4', titulo:'Retrospectiva em vídeo',  texto:'A homenagem dos fãs, com os rostos de quem celebra você e a sua reação no final.'},
+          {src:'vid/a1.mp4',     titulo:'A mensagem dos fãs',      texto:'Uma mensagem de aniversário cheia de carinho, e o seu agradecimento ao final.'},
+          {src:'vid/a2.mp4',     titulo:'Mais um registro do dia', texto:'Outro momento do seu aniversário de 2024.'},
+          {src:'vid/a3.mp4',     titulo:'O seu agradecimento',     texto:'Você agradece com carinho a todos os fãs.'}
+        ]
       },
       '2025': {
         historia: 'As lembranças do seu aniversário de 2025: a sua reação à surpresa e os retratos de palco que os fãs guardaram com carinho.',
@@ -473,6 +477,21 @@
           {src:'vid/recados.mp4',  titulo:'O álbum de mensagens',     texto:'Wanessa vendo o álbum de fotos e mensagens dos fãs'},
           {src:'vid/tenis.mp4',    titulo:'O tênis personalizado',    texto:'Wanessa reagindo ao tênis personalizado'}
         ]
+      },
+      '2026': {
+        historia: 'Em 2026, os fãs se reuniram para escrever mensagens cheias de carinho para você. Cada carta foi enviada com muito amor.',
+        cartas: [
+          {src:'img/Viviane.jpeg',          legenda:'Vivi Lemos'},
+          {src:'img/Sonivaldo.jpeg',        legenda:'Sonivaldo Alexandre da Silva · São Paulo/SP'},
+          {src:'img/Marla Fernanda.jpeg',   legenda:'Marla Fernanda Chisini'},
+          {src:'img/Rafael.jpeg',           legenda:'Rafael Pires Tercini · @tbtwanessa'},
+          {src:'img/Peron Gonzales.jpeg',   legenda:'Peron Gonzales'},
+          {src:'img/Junior Souza.jpeg',     legenda:'Junior Souza'},
+          {src:'img/Rodrigo.jpeg',          legenda:'Rodrigo'},
+          {src:'img/ns.jpeg',               legenda:'Um fã que acompanha desde o começo'}
+        ],
+        fotos: [],
+        videos: []
       }
     };
 
@@ -495,14 +514,24 @@
 
     function todasImagens(){
       var l=[];
-      ['2026','2025'].forEach(function(a){
+      ANOS_ORDEM.forEach(function(a){
         var d=ANOS[a]; if(!d) return;
         (d.cartas||[]).concat(d.fotos||[]).forEach(function(x){l.push(x)});
       });
       return l;
     }
+    function todosVideos(){
+      var l=[];
+      ANOS_ORDEM.forEach(function(a){
+        var d=ANOS[a]; if(!d) return;
+        (d.videos||[]).forEach(function(v){
+          l.push({src:v.src, titulo:v.titulo, texto:a+' · '+(v.texto||'')});
+        });
+      });
+      return l;
+    }
     function contar(campo){
-      var n=0; ['2026','2025'].forEach(function(a){n+=((ANOS[a]||{})[campo]||[]).length}); return n;
+      var n=0; ANOS_ORDEM.forEach(function(a){n+=((ANOS[a]||{})[campo]||[]).length}); return n;
     }
 
     /* ---------- Lightbox ---------- */
@@ -582,12 +611,14 @@
       items.forEach(function(_,i){g.appendChild(criarCard(items,i))});
       return g;
     }
+    /* Os vídeos só começam a carregar quando a aba é aberta (função ativarVideos) */
     function videos(items){
       var g=el('div','video-grid');
       items.forEach(function(v){
         var f=el('article','memory-video'), vid=document.createElement('video');
         vid.controls=true; vid.preload='metadata'; vid.playsInline=true;
-        vid.setAttribute('playsinline',''); vid.src=v.src+'#t=0.1';
+        vid.setAttribute('playsinline','');
+        vid.setAttribute('data-src',v.src+'#t=0.1');
         vid.setAttribute('aria-label',v.texto||v.titulo||'Vídeo');
         f.appendChild(vid);
         if(v.titulo) f.appendChild(el('h3',null,v.titulo));
@@ -595,6 +626,11 @@
         g.appendChild(f);
       });
       return g;
+    }
+    function ativarVideos(p){
+      [].forEach.call(p.querySelectorAll('video[data-src]'),function(v){
+        v.src=v.getAttribute('data-src'); v.removeAttribute('data-src');
+      });
     }
 
     function painelAno(ano){
@@ -608,7 +644,7 @@
       return p;
     }
     function painelRetro(){
-      var p=el('div','panel'), imgs=todasImagens();
+      var p=el('div','panel'), imgs=todasImagens(), vids=todosVideos();
       p.id='painel-retro'; p.setAttribute('role','tabpanel'); p.hidden=true;
       p.appendChild(el('p','memory-story','Um olhar para trás: tudo o que os fãs já prepararam para você, reunido em um só lugar.'));
       var st=el('div','stats');
@@ -616,21 +652,26 @@
         var c=el('div','stat'); c.appendChild(el('b',null,String(s[0]))); c.appendChild(el('span',null,s[1])); st.appendChild(c);
       });
       p.appendChild(st);
-      if(imgs.length){p.appendChild(el('h3','sub','Tudo junto')); p.appendChild(carrossel(imgs))}
+      if(imgs.length){p.appendChild(el('h3','sub','Mensagens e fotos')); p.appendChild(carrossel(imgs))}
+      if(vids.length){p.appendChild(el('h3','sub','Todos os vídeos')); p.appendChild(videos(vids))}
       return p;
     }
 
     /* ---------- Montagem ---------- */
     var area=$('paineis'), paineis={};
-    paineis['2026']=painelAno('2026');
-    paineis['2025']=painelAno('2025');
+    ANOS_ORDEM.forEach(function(a){paineis[a]=painelAno(a)});
     paineis['retro']=painelRetro();
     Object.keys(paineis).forEach(function(k){area.appendChild(paineis[k])});
 
     var tabs=[].slice.call(document.querySelectorAll('.year-tab'));
     function mostrar(ano){
       if(!paineis[ano]) ano='2026';
-      Object.keys(paineis).forEach(function(k){paineis[k].hidden=(k!==ano)});
+      Object.keys(paineis).forEach(function(k){
+        var esconder=(k!==ano);
+        paineis[k].hidden=esconder;
+        if(esconder) [].forEach.call(paineis[k].querySelectorAll('video'),function(v){try{v.pause()}catch(e){}});
+      });
+      ativarVideos(paineis[ano]);
       tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.getAttribute('data-ano')===ano))});
     }
     tabs.forEach(function(t){t.addEventListener('click',function(){mostrar(t.getAttribute('data-ano'))})});
