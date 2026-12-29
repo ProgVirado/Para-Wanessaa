@@ -12,8 +12,8 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Parabéns, Wanessa! Uma homenagem feita por fãs">
   <meta property="og:description" content="Mensagens, fotos e lembranças que os fãs prepararam com carinho para você.">
-  <meta property="og:url" content="https://progvirado.github.io/Para-Wanessaa/">
-  <meta property="og:image" content="https://progvirado.github.io/Para-Wanessaa/img/capa.jpg">
+  <meta property="og:url" content="https://progvirado.github.io/Wanessa/">
+  <meta property="og:image" content="https://progvirado.github.io/Wanessa/img/capa.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -107,6 +107,7 @@
     .memory-story{margin:0 0 8px;padding:20px 24px;border-left:3px solid #a96e3d;background:#fff8ee;color:#604b46;font:normal 1rem/1.7 var(--serif)}
     .sub{font:normal 1.6rem var(--serif);color:#47172b;margin:36px 0 14px}
     .empty-note{color:#6c5555;font-style:italic;margin:26px 0}
+    .escolha{text-align:center;margin:30px 0 40px;padding:34px 20px;border:1px dashed #c6966c;background:#fff8ee;color:#6c5555;font:italic 1.15rem var(--serif);letter-spacing:.04em}
 
     /* carrossel de cartas */
     .carousel{position:relative}
@@ -349,13 +350,16 @@
       <div class="year-tabs" role="tablist" aria-label="Escolher o ano">
         <button class="year-tab" role="tab" type="button" data-ano="2024" aria-selected="false">2024</button>
         <button class="year-tab" role="tab" type="button" data-ano="2025" aria-selected="false">2025</button>
-        <button class="year-tab" role="tab" type="button" data-ano="2026" aria-selected="true">2026</button>
+        <button class="year-tab" role="tab" type="button" data-ano="2026" aria-selected="false">2026</button>
         <button class="year-tab" role="tab" type="button" data-ano="retro" aria-selected="false">Retrospectiva</button>
       </div>
     </div>
 
     <section class="section memories">
-      <div class="wrap" id="paineis"></div>
+      <div class="wrap">
+        <p class="escolha" id="escolha">✦ Escolha um ano acima para ver as lembranças ✦</p>
+        <div id="paineis"></div>
+      </div>
     </section>
 
     <section class="join" id="recados" hidden>
@@ -733,7 +737,7 @@
 
     var tabs=[].slice.call(document.querySelectorAll('.year-tab'));
     function mostrar(ano){
-      if(!paineis[ano]) ano='2026';
+      if(ano && !paineis[ano]) ano=null;
       Object.keys(paineis).forEach(function(k){
         var esconder=(k!==ano);
         paineis[k].hidden=esconder;
@@ -742,13 +746,14 @@
           [].forEach.call(paineis[k].querySelectorAll('.yt-box'),function(b){if(b._reset) b._reset()});
         }
       });
-      ativarVideos(paineis[ano]);
+      if(ano) ativarVideos(paineis[ano]);
+      $('escolha').hidden=!!ano;
       tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.getAttribute('data-ano')===ano))});
     }
     tabs.forEach(function(t){t.addEventListener('click',function(){mostrar(t.getAttribute('data-ano'))})});
     var pedido=null;
     try{pedido=new URLSearchParams(location.search).get('ano')}catch(e){}
-    mostrar(pedido||'2026');
+    mostrar(pedido);
 
     /* Botão "Assistir ao vídeo": abre o ano do vídeo em destaque e rola até ele */
     var dest=acharDestaque();
