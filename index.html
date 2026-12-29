@@ -140,27 +140,7 @@
     .stat b{display:block;font:normal 2.6rem var(--serif);color:#5a172b}
     .stat span{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#8a624d}
 
-    /* centrais e links */
-    .clubs{background:#fff9f0}
-    .clubs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-    .club{min-height:164px;padding:23px 18px;background:#f4e7d7;border:1px solid #dfc5a4;position:relative;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,box-shadow .2s}
-    .club:before{content:'✧';position:absolute;right:14px;top:11px;color:#ae7741;font-size:1.2rem}
-    .club:hover{transform:translateY(-4px);box-shadow:0 12px 24px #5a26131e}
-    .club .num{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#956344;font-weight:700}
-    .club strong{font:normal 1.3rem/1.15 var(--serif);color:#48172a;max-width:160px}
-    .club .visit{font-size:.75rem;color:#765f5b}
-    .links{background:#361020;color:var(--cream);position:relative;overflow:hidden}
-    .links:after{content:'✦';position:absolute;font-size:15rem;right:-25px;bottom:-100px;color:rgba(233,189,105,.06);pointer-events:none}
-    .links .kicker{color:var(--gold)}
-    .links h2{color:#fff2dc}
-    .links .intro{color:#dbc5bc}
-    .links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1}
-    .link-card{padding:21px 22px;border:1px solid rgba(233,189,105,.38);background:rgba(255,248,232,.055);text-decoration:none;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:background .2s,border-color .2s}
-    .link-card:hover{background:rgba(255,248,232,.12);border-color:var(--gold)}
-    .link-card span{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-    .link-card strong{font:normal 1.2rem var(--serif);color:#fff3e1}
-    .link-card small{font-size:.77rem;color:#cdb5ae}
-
+    /* recados 2027 */
     .join{background:#f1dfce;padding:64px 24px}
     .join-box{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;border:1px solid #c6966c;background:linear-gradient(120deg,#fff8ed,#ead1b3);padding:32px 34px;box-shadow:var(--shadow)}
     .join-box h2{font-size:clamp(1.6rem,3vw,2.2rem)}
@@ -173,6 +153,13 @@
     footer strong{color:var(--gold-light)}
     footer p{margin:5px}
     .disclaimer{opacity:.72}
+
+    /* links discretos no rodapé */
+    .foot-links{max-width:820px;margin:0 auto 22px;padding-bottom:18px;border-bottom:1px solid rgba(233,189,105,.2)}
+    .foot-row{margin:0 0 14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 16px}
+    .foot-row h4{margin:0 0 4px;width:100%;font:700 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#b89a78}
+    .foot-row a{color:#e9d9c9;text-decoration:none;border-bottom:1px solid rgba(233,189,105,.3);font-size:.78rem;padding:2px 0}
+    .foot-row a:hover{color:var(--gold-light);border-bottom-color:var(--gold)}
 
     /* ---------- Tela de abertura ---------- */
     .intro-screen{display:none;position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 30%,#5a172b 0%,#2a0a17 60%,#170710 100%);color:var(--cream);align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity .6s ease}
@@ -211,8 +198,6 @@
     @media(max-width:850px){
       .hero-inner{grid-template-columns:1fr .75fr;gap:30px}
       .hero-portrait img{height:440px}
-      .clubs-grid{grid-template-columns:repeat(2,1fr)}
-      .links-grid{grid-template-columns:repeat(2,1fr)}
       .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(max-width:650px){
@@ -236,12 +221,6 @@
       .about-grid{grid-template-columns:1fr;gap:28px}
       .about-stamp{min-height:225px}
       .about-copy{font-size:1.08rem}
-      .clubs-grid{gap:10px}
-      .club{min-height:145px;padding:18px 14px}
-      .club strong{font-size:1.1rem}
-      .links-grid{grid-template-columns:1fr 1fr;gap:9px}
-      .link-card{padding:17px 14px;min-height:120px}
-      .link-card strong{font-size:1rem}
       .video-grid{gap:10px}
       .memory-video{padding:8px}
       .memory-video h3{font-size:.98rem}
@@ -254,6 +233,7 @@
       .gratitude{padding:50px 22px}
       .join{padding:50px 20px}
       .join-box{padding:26px 21px}
+      .foot-row{gap:6px 14px}
       .lb-nav{width:38px;height:38px}
       .lb-bar{padding:8px 10px}
     }
@@ -283,8 +263,6 @@
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-label="Abrir menu">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="#lembrancas">Mensagens</a>
-        <a href="#centrais" data-alvo="centrais">Centrais</a>
-        <a href="#links" data-alvo="links">Links</a>
         <a href="#recados" data-alvo="recados">Recados 2027</a>
       </div>
     </nav>
@@ -353,26 +331,6 @@
       <div class="wrap" id="paineis"></div>
     </section>
 
-    <section class="section clubs" id="centrais" hidden>
-      <div class="wrap">
-        <div class="section-head">
-          <div><span class="kicker">Pelo Brasil</span><h2>Centrais regionais</h2></div>
-          <p class="intro">Fãs de várias regiões, unidos pelo mesmo carinho.</p>
-        </div>
-        <div class="clubs-grid" id="centraisGrid"></div>
-      </div>
-    </section>
-
-    <section class="section links" id="links" hidden>
-      <div class="wrap">
-        <div class="section-head">
-          <div><span class="kicker">Para acompanhar</span><h2>Links oficiais</h2></div>
-          <p class="intro">Os canais onde você encontra as novidades.</p>
-        </div>
-        <div class="links-grid" id="linksGrid"></div>
-      </div>
-    </section>
-
     <section class="join" id="recados" hidden>
       <div class="wrap">
         <div class="join-box">
@@ -393,6 +351,10 @@
   </main>
 
   <footer>
+    <div class="foot-links" id="canais" hidden>
+      <div class="foot-row" id="rowOficiais"></div>
+      <div class="foot-row" id="rowCentrais"></div>
+    </div>
     <p><strong>Para Wanessa</strong> · homenagem de fãs · 2026</p>
     <p class="disclaimer">Site independente, feito por fãs, sem vínculo oficial com a artista.</p>
   </footer>
@@ -497,14 +459,23 @@
       }
     };
 
-    /* Centrais regionais: {nome:'Nome', regiao:'Região', url:'https://...'}  (vazio = seção escondida) */
+    /* Centrais de fã-clubes (aparecem no rodapé): {nome:'Nome', url:'https://...'}  (vazio = linha escondida) */
     var CENTRAIS = [
-      /* {nome:'Central Exemplo', regiao:'São Paulo', url:'https://instagram.com/...'}, */
+      {nome:'Central da Wanessa',   url:'https://www.instagram.com/centraldawanessa'},
+      {nome:'Sudeste 1',            url:'https://www.instagram.com/centralwanessasudeste1'},
+      {nome:'Sudeste 2',            url:'https://www.instagram.com/centralwanessasudeste2'},
+      {nome:'Norte e Nordeste',     url:'https://www.instagram.com/centralwanessanortenordeste'},
+      {nome:'Sul e Centro-Oeste',   url:'https://www.instagram.com/centralwanessasulcentrooeste'}
     ];
 
-    /* Links oficiais: {rotulo:'Instagram', titulo:'@perfil', descricao:'Texto curto', url:'https://...'}  (vazio = seção escondida) */
+    /* Canais oficiais (aparecem no rodapé): {titulo:'Nome', url:'https://...'}  (vazio = linha escondida) */
     var LINKS = [
-      /* {rotulo:'Instagram', titulo:'@wanessa', descricao:'Perfil oficial', url:'https://instagram.com/wanessa'}, */
+      {titulo:'Site oficial',                     url:'https://wanessacamargo.com.br/wanessa/'},
+      {titulo:'Agenda',                           url:'https://wanessacamargo.com.br/wanessa/#agenda'},
+      {titulo:'Instagram',                        url:'https://www.instagram.com/wanessa'},
+      {titulo:'YouTube',                          url:'https://youtube.com/@wanessacamargooficial'},
+      {titulo:'Spotify',                          url:'https://open.spotify.com/artist/4tKyqcDgQpGEIvJlbhl07P'},
+      {titulo:'Escritório artístico (Instagram)', url:'https://www.instagram.com/zcmusicbusiness'}
     ];
 
     /* =====================================================================
@@ -688,28 +659,24 @@
       b.addEventListener('click',function(){abrirLB(imgsTodas,Math.floor(Math.random()*imgsTodas.length))});
     });
 
-    /* Centrais */
-    if(CENTRAIS.length){
-      $('centrais').hidden=false;
-      CENTRAIS.forEach(function(c,i){
-        var a=el('a','club'); a.href=c.url; a.target='_blank'; a.rel='noopener noreferrer';
-        a.appendChild(el('span','num',c.regiao||('Central '+(i+1))));
-        a.appendChild(el('strong',null,c.nome));
-        a.appendChild(el('span','visit','Visitar ↗'));
-        $('centraisGrid').appendChild(a);
-      });
-    }
-    /* Links oficiais */
-    if(LINKS.length){
-      $('links').hidden=false;
-      LINKS.forEach(function(l){
-        var a=el('a','link-card'); a.href=l.url; a.target='_blank'; a.rel='noopener noreferrer';
-        a.appendChild(el('span',null,l.rotulo||''));
-        a.appendChild(el('strong',null,l.titulo||''));
-        if(l.descricao) a.appendChild(el('small',null,l.descricao));
-        $('linksGrid').appendChild(a);
-      });
-    }
+    /* Canais oficiais e centrais (rodapé discreto) */
+    (function(){
+      function preencher(id,titulo,itens,campo){
+        var box=$(id);
+        if(!itens.length){box.hidden=true;return false}
+        box.appendChild(el('h4',null,titulo));
+        itens.forEach(function(x){
+          var a=el('a',null,x[campo]);
+          a.href=x.url; a.target='_blank'; a.rel='noopener noreferrer';
+          box.appendChild(a);
+        });
+        return true;
+      }
+      var temOficiais=preencher('rowOficiais','Canais oficiais da Wanessa',LINKS,'titulo');
+      var temCentrais=preencher('rowCentrais','Centrais de fã-clubes',CENTRAIS,'nome');
+      if(temOficiais||temCentrais) $('canais').hidden=false;
+    })();
+
     /* Recados 2027 */
     if(CONFIG.recadosLink){
       $('recados').hidden=false;
