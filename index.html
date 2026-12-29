@@ -128,11 +128,33 @@
     .photo-grid .card-cap{display:none}
 
     /* vídeos */
-    .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
     .memory-video{padding:12px;background:#fff8ee;border:1px solid #d7b38f;box-shadow:0 12px 30px rgba(48,12,28,.1)}
     .memory-video video{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;background:#210a14;object-fit:contain}
     .memory-video h3{font:normal 1.15rem/1.2 var(--serif);color:#47172b;margin:13px 4px 5px}
     .memory-video p{font-size:.84rem;color:#6c5555;margin:0 4px 5px}
+
+    /* vídeo do YouTube (player com capa e botão de play) */
+    .yt-box{position:relative;width:100%;aspect-ratio:16/9;background:#210a14;overflow:hidden}
+    .yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .yt-facade{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#210a14;cursor:pointer;overflow:hidden;display:block}
+    .yt-facade img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:transform .5s,opacity .3s}
+    .yt-facade:hover img{transform:scale(1.03);opacity:1}
+    .yt-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(233,189,105,.96);color:#32101b;display:grid;place-items:center;font-size:1.9rem;padding-left:5px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .yt-label{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(24,5,14,.85));color:#fff2db;font:italic 1.02rem var(--serif);text-align:center}
+    .memory-video .yt-label{display:none}
+    .memory-video .yt-play{width:52px;height:52px;margin:-26px 0 0 -26px;font-size:1.3rem;padding-left:3px}
+
+    /* vídeo em destaque (aba do ano) */
+    .destaque{margin:26px 0 0;padding:16px 16px 20px;background:#fff8ee;border:1px solid #c6966c;box-shadow:var(--shadow);position:relative}
+    .destaque:before{content:'';position:absolute;inset:6px;border:1px solid rgba(169,110,61,.35);pointer-events:none}
+    .destaque-kicker{display:block;text-align:center;margin:4px 0 14px;color:#8a4d37;font-size:.69rem;font-weight:700;letter-spacing:.23em;text-transform:uppercase}
+    .destaque .yt-box{max-width:960px;margin:0 auto}
+    .destaque .yt-box.vertical{max-width:400px}
+    .destaque h3{font:normal 1.6rem/1.2 var(--serif);color:#47172b;margin:18px 4px 6px;text-align:center}
+    .destaque p{font-size:.95rem;color:#6c5555;margin:0 4px;text-align:center}
+    .destaque .yt-play{animation:pulso 2.4s ease-out infinite}
+    @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(233,189,105,.6),0 10px 30px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 26px rgba(233,189,105,0),0 10px 30px rgba(0,0,0,.4)}}
 
     /* retrospectiva */
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -226,6 +248,10 @@
       .memory-video h3{font-size:.98rem}
       .memory-video p{font-size:.76rem}
       .memory-story{padding:17px}
+      .destaque{padding:10px 10px 16px}
+      .destaque:before{inset:4px}
+      .destaque h3{font-size:1.25rem}
+      .yt-play{width:62px;height:62px;margin:-31px 0 0 -31px;font-size:1.5rem}
       .car-btn{display:none}
       .photo-grid{grid-template-columns:repeat(2,1fr);gap:8px}
       .stat b{font-size:2rem}
@@ -278,6 +304,7 @@
           <span class="countdown" id="countdown" hidden></span>
           <div class="hero-actions">
             <a class="button button-gold" href="#lembrancas">Ver as mensagens</a>
+            <button class="button button-outline js-video" type="button">▶ Assistir ao vídeo</button>
             <button class="button button-outline js-surprise" type="button">✦ Me surpreenda</button>
           </div>
           <p class="smallnote">Toque nas imagens para ver em tela cheia.</p>
@@ -390,7 +417,9 @@
        CONTEÚDO DO SITE: é aqui que você edita fotos, vídeos, links e textos.
        Carta (com nome visível): {src:'img/arquivo.jpeg', legenda:'Nome de quem escreveu'}
        Foto (sem texto visível): {src:'img/arquivo.jpeg', alt:'Descrição só para leitores de tela'}
-       Vídeo: {src:'vid/arquivo.mp4', titulo:'Título', texto:'Descrição'}
+       Vídeo do site:   {src:'vid/arquivo.mp4', titulo:'Título', texto:'Descrição'}
+       Vídeo YouTube:   {youtube:'CODIGO', ratio:'16/9', destaque:true, titulo:'Título', texto:'Descrição'}
+         (destaque:true = aparece grande no topo da aba; ratio '9/16' para vídeo vertical)
        Para criar um novo ano, copie um bloco de ANOS, ajuste ANOS_ORDEM
        e adicione um botão novo na barra de abas (class "year-tab").
        ===================================================================== */
@@ -455,7 +484,9 @@
           {src:'img/ns.jpeg',               legenda:'Leandro'}
         ],
         fotos: [],
-        videos: []
+        videos: [
+          {youtube:'WTXxC2c3s5c', destaque:true, ratio:'16/9', titulo:'Um vídeo especial para você', texto:'Feito com muito carinho, só para você.'}
+        ]
       }
     };
 
@@ -498,13 +529,21 @@
       ANOS_ORDEM.forEach(function(a){
         var d=ANOS[a]; if(!d) return;
         (d.videos||[]).forEach(function(v){
-          l.push({src:v.src, titulo:v.titulo, texto:a+' · '+(v.texto||'')});
+          l.push({src:v.src, youtube:v.youtube, ratio:v.ratio, titulo:v.titulo, texto:a+' · '+(v.texto||'')});
         });
       });
       return l;
     }
     function contar(campo){
       var n=0; ANOS_ORDEM.forEach(function(a){n+=((ANOS[a]||{})[campo]||[]).length}); return n;
+    }
+    /* Procura o primeiro vídeo marcado como destaque */
+    function acharDestaque(){
+      for(var i=0;i<ANOS_ORDEM.length;i++){
+        var vs=(ANOS[ANOS_ORDEM[i]]||{}).videos||[];
+        for(var j=0;j<vs.length;j++){ if(vs[j].destaque) return {ano:ANOS_ORDEM[i],video:vs[j]}; }
+      }
+      return null;
     }
 
     /* ---------- Lightbox ---------- */
@@ -584,16 +623,68 @@
       items.forEach(function(_,i){g.appendChild(criarCard(items,i))});
       return g;
     }
-    /* Os vídeos só começam a carregar quando a aba é aberta (função ativarVideos) */
+
+    /* Vídeo do YouTube: mostra a capa com botão de play e só carrega o player quando tocam */
+    function ytBox(v){
+      var box=el('div','yt-box');
+      if(v.ratio){
+        box.style.aspectRatio=v.ratio;
+        if(v.ratio==='9/16') box.classList.add('vertical');
+      }
+      function facade(){
+        box.innerHTML=''; box.classList.remove('on');
+        var b=el('button','yt-facade'); b.type='button';
+        b.setAttribute('aria-label','Reproduzir vídeo: '+(v.titulo||'vídeo'));
+        var im=new Image(); im.alt=''; im.loading='lazy';
+        var trocou=false;
+        im.onerror=function(){
+          if(!trocou){trocou=true; im.src='https://i.ytimg.com/vi/'+v.youtube+'/hqdefault.jpg'}
+          else im.style.display='none';
+        };
+        im.src='https://i.ytimg.com/vi/'+v.youtube+'/maxresdefault.jpg';
+        b.appendChild(im);
+        b.appendChild(el('span','yt-play','▶'));
+        b.appendChild(el('span','yt-label','Toque para assistir'));
+        b.addEventListener('click',tocar);
+        box.appendChild(b);
+      }
+      function tocar(){
+        box.innerHTML=''; box.classList.add('on');
+        var f=document.createElement('iframe');
+        f.src='https://www.youtube-nocookie.com/embed/'+v.youtube+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+        f.title=v.titulo||'Vídeo';
+        f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
+        f.setAttribute('allowfullscreen','');
+        box.appendChild(f);
+      }
+      box._reset=function(){ if(box.classList.contains('on')) facade(); };
+      facade();
+      return box;
+    }
+    function destaque(v){
+      var b=el('article','destaque'); b.id='destaque-video';
+      b.appendChild(el('span','destaque-kicker','✦ Vídeo especial ✦'));
+      b.appendChild(ytBox(v));
+      if(v.titulo) b.appendChild(el('h3',null,v.titulo));
+      if(v.texto) b.appendChild(el('p',null,v.texto));
+      return b;
+    }
+
+    /* Os vídeos do site só começam a carregar quando a aba é aberta (função ativarVideos) */
     function videos(items){
       var g=el('div','video-grid');
       items.forEach(function(v){
-        var f=el('article','memory-video'), vid=document.createElement('video');
-        vid.controls=true; vid.preload='metadata'; vid.playsInline=true;
-        vid.setAttribute('playsinline','');
-        vid.setAttribute('data-src',v.src+'#t=0.1');
-        vid.setAttribute('aria-label',v.texto||v.titulo||'Vídeo');
-        f.appendChild(vid);
+        var f=el('article','memory-video');
+        if(v.youtube){
+          f.appendChild(ytBox(v));
+        }else{
+          var vid=document.createElement('video');
+          vid.controls=true; vid.preload='metadata'; vid.playsInline=true;
+          vid.setAttribute('playsinline','');
+          vid.setAttribute('data-src',v.src+'#t=0.1');
+          vid.setAttribute('aria-label',v.texto||v.titulo||'Vídeo');
+          f.appendChild(vid);
+        }
         if(v.titulo) f.appendChild(el('h3',null,v.titulo));
         if(v.texto) f.appendChild(el('p',null,v.texto));
         g.appendChild(f);
@@ -608,10 +699,14 @@
 
     function painelAno(ano){
       var d=ANOS[ano], p=el('div','panel'), tem=false;
+      var vs=d.videos||[];
+      var grandes=vs.filter(function(v){return v.destaque});
+      var normais=vs.filter(function(v){return !v.destaque});
       p.id='painel-'+ano; p.setAttribute('role','tabpanel'); p.hidden=true;
       if(d.historia) p.appendChild(el('p','memory-story',d.historia));
+      grandes.forEach(function(v){tem=true; p.appendChild(destaque(v))});
       if((d.cartas||[]).length){tem=true; p.appendChild(el('h3','sub','Mensagens de fãs')); p.appendChild(carrossel(d.cartas))}
-      if((d.videos||[]).length){tem=true; p.appendChild(el('h3','sub','Vídeos')); p.appendChild(videos(d.videos))}
+      if(normais.length){tem=true; p.appendChild(el('h3','sub','Vídeos')); p.appendChild(videos(normais))}
       if((d.fotos||[]).length){tem=true; p.appendChild(el('h3','sub','Retratos e palco')); p.appendChild(grade(d.fotos))}
       if(!tem) p.appendChild(el('p','empty-note','As lembranças deste ano chegam em breve.'));
       return p;
@@ -642,7 +737,10 @@
       Object.keys(paineis).forEach(function(k){
         var esconder=(k!==ano);
         paineis[k].hidden=esconder;
-        if(esconder) [].forEach.call(paineis[k].querySelectorAll('video'),function(v){try{v.pause()}catch(e){}});
+        if(esconder){
+          [].forEach.call(paineis[k].querySelectorAll('video'),function(v){try{v.pause()}catch(e){}});
+          [].forEach.call(paineis[k].querySelectorAll('.yt-box'),function(b){if(b._reset) b._reset()});
+        }
       });
       ativarVideos(paineis[ano]);
       tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.getAttribute('data-ano')===ano))});
@@ -651,6 +749,17 @@
     var pedido=null;
     try{pedido=new URLSearchParams(location.search).get('ano')}catch(e){}
     mostrar(pedido||'2026');
+
+    /* Botão "Assistir ao vídeo": abre o ano do vídeo em destaque e rola até ele */
+    var dest=acharDestaque();
+    [].forEach.call(document.querySelectorAll('.js-video'),function(b){
+      if(!dest){b.hidden=true;return}
+      b.addEventListener('click',function(){
+        mostrar(dest.ano);
+        var d=$('destaque-video');
+        if(d) d.scrollIntoView({behavior:'smooth',block:'center'});
+      });
+    });
 
     /* Me surpreenda */
     var imgsTodas=todasImagens();
